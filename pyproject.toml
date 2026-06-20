@@ -1,0 +1,8 @@
+[project]
+name = "linecount-cli"
+version = "0.1.0"
+description = "Count code, comment, and blank lines in source files."
+requires-python = ">=3.9"
+authors = [{ name = "igcdenis" }]
+[project.scripts]
+linecount = "linecount.cli:main"
