@@ -56,6 +56,13 @@ class CountFileTest(unittest.TestCase):
             found = list(iter_source_files(root, {'.py'}))
             self.assertEqual([p.name for p in found], ['a.py'])
 
+    def test_iter_source_files_accepts_single_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'single.py'
+            path.write_text('x = 1\n', encoding='utf-8')
+            found = list(iter_source_files(path, {'.py'}))
+            self.assertEqual(found, [path])
+
 
 if __name__ == '__main__':
     unittest.main()
